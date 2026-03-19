@@ -1,0 +1,268 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #d1d5db;
+  --border-dashed: #60a5fa;
+  --card: #ffffff;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --border: #334155;
+  --border-dashed: #93c5fd;
+  --card: #1e293b;
+  --shadow: 0 6px 20px rgba(0,0,0,0.45);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  transition: background 0.35s, color 0.35s;
+}
+
+.container {
+  max-width: 820px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.header {
+  position: relative;
+  margin-bottom: 32px;
+  height: 64px;
+}
+
+h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.theme-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+}
+
+.theme-toggle:hover {
+  background: var(--border);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  margin-bottom: 48px;
+}
+
+.drop-zone {
+  border: 2px dashed var(--border-dashed);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 100px 30px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: var(--accent-hover);
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 20%, transparent);
+  transform: translateY(-2px);
+}
+
+.drop-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.plus-icon {
+  font-size: 6.5rem;
+  color: var(--accent);
+  margin-bottom: 24px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.drop-zone p {
+  font-size: 1.25rem;
+  color: var(--text);
+  margin: 12px 0;
+}
+
+.drop-zone .limit {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-top: 16px;
+}
+
+.main-btn {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 48px auto;
+  padding: 16px;
+  font-size: 1.18rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.main-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.main-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.progress-container {
+  margin: 32px auto;
+  max-width: 500px;
+  height: 10px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.35s ease;
+  border-radius: 10px;
+}
+
+.error {
+  color: #ef4444;
+  text-align: center;
+  margin: 20px 0;
+  font-weight: 500;
+}
+
+.files-list {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ... ton css existant ... */
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-download {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-download:hover {
+  background: var(--accent-hover);
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+}
+
+.status {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.status.success { color: #10b981; }
+.status.error   { color: #ef4444; }
+
+.error-text.small {
+  font-size: 0.85rem;
+  margin-top: 4px;
+  color: #ef4444;
+}
